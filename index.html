@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101215">
+  <title>Switchback 11</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="console" aria-label="Switchback 11 game">
+    <header class="masthead">
+      <div class="brand"><img src="mark.svg" alt="" width="29" height="29"> SWITCHBACK<span> / 11</span></div>
+      <div class="jam">MFG GAMBLER’S JAM</div>
+      <div class="options">
+        <button id="sound" type="button" aria-pressed="false">Sound on</button>
+        <button id="motion" type="button" aria-pressed="false">FX full</button>
+        <button id="pause" type="button" disabled>Pause</button>
+      </div>
+    </header>
+
+    <div class="deck">
+      <section class="cabinet" aria-label="Track">
+        <div class="panel-heading"><span><i class="led"></i> RELAY TRACK</span><span id="status">STANDBY</span></div>
+        <div class="viewport">
+          <canvas id="track" width="820" height="480" aria-label="Five-lane hovercraft track">This game needs a browser with Canvas support.</canvas>
+          <section id="title-screen" class="overlay title-screen" aria-labelledby="title">
+            <div class="title-copy">
+              <p class="eyebrow">A 45-SECOND ARCADE RUN</p>
+              <h1 id="title">SWITCH<br>BACK <strong>11</strong></h1>
+              <p class="intro">Survive the relay. Crank your drive to 11 and smash pink blocks for points.</p>
+              <button id="start" class="primary" type="button">START RUN <span aria-hidden="true">↗</span></button>
+            </div>
+          </section>
+          <section id="message-screen" class="overlay message-screen" aria-labelledby="message-title" hidden>
+            <div class="message-card">
+              <p id="message-tag" class="eyebrow"></p>
+              <h2 id="message-title"></h2>
+              <p id="message-body"></p>
+              <div id="result-numbers" class="result-numbers" hidden>
+                <div><span>SCORE</span><strong id="final-score"></strong></div>
+                <div><span>BEST</span><strong id="final-best"></strong></div>
+              </div>
+              <button id="again" class="primary" type="button">RUN AGAIN <span aria-hidden="true">↗</span></button>
+            </div>
+          </section>
+        </div>
+        <div class="controls">
+          <div><kbd>←</kbd> <kbd>→</kbd> <span>Steer</span></div>
+          <div><kbd>SPACE</kbd> <span>Hold to crank</span></div>
+          <div><kbd>P</kbd> <span>Pause</span></div>
+        </div>
+      </section>
+
+      <aside class="telemetry" aria-label="Drive and score">
+        <section class="panel drive">
+          <div class="panel-heading">DRIVE LEVEL <span id="drive-mode">CRUISE</span></div>
+          <div class="drive-body">
+            <div class="drive-readout"><output id="level" aria-live="off">01</output><span>/ 11</span></div>
+            <div id="level-bars" class="level-bars" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <div class="heat-label"><span>HEAT</span><span id="heat-text">0%</span></div>
+            <progress id="heat" value="0" max="100" aria-label="Drive heat"></progress>
+            <p id="drive-hint">Hold Space to hit 11. Release to cool.</p>
+          </div>
+        </section>
+        <section class="panel run">
+          <div class="panel-heading">RUN DATA <span id="time">45.0s</span></div>
+          <div class="run-body">
+            <div class="stat"><span>SCORE</span><output id="score" aria-live="off">00000</output></div>
+            <div class="stat"><span>BEST</span><output id="best" aria-live="off">00000</output></div>
+            <div class="stat"><span>SHIELDS</span><output id="shields" aria-label="3 shields" aria-live="off"><i></i><i></i><i></i></output></div>
+          </div>
+        </section>
+        <section class="panel legend" aria-label="Track objects">
+          <div><i class="cell-icon"></i><span>Collect cells for points</span></div>
+          <div><i class="block-icon"></i><span>Pink blocks break at 11</span></div>
+          <div><i class="barrier-icon"></i><span>Always dodge barriers</span></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
